@@ -1,0 +1,61 @@
+<div class="container">
+  <h2>Gestion des Médecins</h2>
+
+  <div class="toolbar">
+    <input placeholder="Recherche par nom ou spécialité..." [(ngModel)]="search">
+    <button (click)="openAdd()">+ Ajouter Médecin</button>
+  </div>
+
+  @if (medecins.length > 0) {
+    <div class="card">
+      <h3>Liste des médecins</h3>
+      <table class="list">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Spécialité</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of filtered(); track m.id) {
+            <tr>
+              <td>{{ m.nom }}</td>
+              <td>{{ m.specialite }}</td>
+              <td>
+                <button (click)="edit(m)">Modifier</button>
+                <button (click)="deleteMedecin(m.id)">Supprimer</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (medecins.length === 0) {
+    <p>Aucun médecin disponible.</p>
+  }
+
+  @if (editing) {
+    <div class="modal">
+      <div class="modal-card">
+        @if (editing.id === 0) {
+          <h3>Ajouter Médecin</h3>
+        } @else {
+          <h3>Modifier Médecin</h3>
+        }
+
+        <form [formGroup]="form">
+          <input placeholder="Nom" formControlName="nom">
+          <input placeholder="Spécialité" formControlName="specialite">
+        </form>
+
+        <div class="modal-actions">
+          <button (click)="save()">Enregistrer</button>
+          <button class="cancel" (click)="close()">Annuler</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

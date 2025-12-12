@@ -1,0 +1,120 @@
+<!-- src/app/pages/auth/login/login.component.html -->
+<div class="login-container">
+  <div class="login-card">
+    <!-- Message de blocage -->
+    <div *ngIf="isBlocked && !showForm" class="blocked-message">
+      <div class="blocked-icon">🔒</div>
+      <h2>Compte temporairement bloqué</h2>
+      <p class="error-text">
+        Pour des raisons de sécurité, votre compte a été bloqué suite à plusieurs tentatives échouées.
+      </p>
+      <p class="timer">
+        Vous pourrez réessayer dans : 
+        <span class="time-remaining">{{ formatTime(remainingTime) }}</span>
+      </p>
+      <div class="security-info">
+        <p>Si vous avez oublié vos identifiants, veuillez contacter l'administrateur.</p>
+      </div>
+    </div>
+
+    <!-- Formulaire de connexion (caché si bloqué) -->
+    <div *ngIf="showForm" class="login-form">
+      <div class="login-header">
+        <h2>Connexion</h2>
+        <p>Accédez à votre espace personnel</p>
+      </div>
+
+      <!-- Sélection du rôle -->
+      <div class="role-selection">
+        <p class="section-label">Je suis :</p>
+        <div class="role-options">
+          <button
+            *ngFor="let role of roles"
+            type="button"
+            class="role-btn"
+            [class.selected]="selectedRole === role"
+            (click)="selectRole(role)"
+          >
+            {{ 
+              role === 'personnel' ? '👨‍💼 Personnel' :
+              role === 'medecin' ? '👨‍⚕️ Médecin' :
+              '👤 Patient'
+            }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="form-content">
+        <!-- Champ Email -->
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder="exemple@email.com"
+            [class.invalid]="email?.invalid && email?.touched"
+          />
+          <div *ngIf="email?.invalid && email?.touched" class="error-message">
+            <span *ngIf="email?.errors?.['required']">L'email est requis</span>
+            <span *ngIf="email?.errors?.['email']">Format d'email invalide</span>
+          </div>
+        </div>
+
+        <!-- Champ Mot de passe -->
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="••••••••"
+            [class.invalid]="password?.invalid && password?.touched"
+          />
+          <div *ngIf="password?.invalid && password?.touched" class="error-message">
+            <span *ngIf="password?.errors?.['required']">Le mot de passe est requis</span>
+            <span *ngIf="password?.errors?.['minlength']">
+              Minimum {{ password?.errors?.['minlength'].requiredLength }} caractères
+            </span>
+          </div>
+        </div>
+
+        <!-- Message d'erreur général -->
+        <div *ngIf="error" class="general-error">
+          <span class="error-icon">⚠️</span>
+          {{ error }}
+        </div>
+
+        <!-- Boutons -->
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            class="login-btn"
+            [disabled]="loginForm.invalid || !selectedRole"
+          >
+            Se connecter
+          </button>
+          <button 
+            type="button" 
+            class="reset-btn"
+            (click)="resetForm()"
+          >
+            Réinitialiser
+          </button>
+        </div>
+
+        <!-- Lien d'inscription -->
+        <div class="form-footer">
+          <p>
+            Nouveau sur la plateforme ? 
+            <a routerLink="/register" class="register-link">Créer un compte</a>
+          </p>
+          <p>
+            <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="register-box">
+  <h2>Inscription</h2>
+
+  <form (ngSubmit)="onRegister()">
+    <label>Email</label>
+    <input type="email" [(ngModel)]="email" name="email" required>
+
+    <label>Mot de passe</label>
+    <input type="password" [(ngModel)]="password" name="password" required>
+
+    <label>Rôle</label>
+    <select [(ngModel)]="role" name="role">
+      <option value="personnel">Personnel</option>
+      <option value="medecin">Médecin</option>
+      <option value="patient">Patient</option>
+    </select>
+
+    <button type="submit">Créer le compte</button>
+
+    @if (error) {
+      <p class="text-danger">{{ error }}</p>
+    }
+    @if (success) {
+      <p class="text-success">{{ success }}</p>
+    }
+  </form>
+</div>

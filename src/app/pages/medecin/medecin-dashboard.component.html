@@ -1,0 +1,43 @@
+<div class="medecin-dashboard">
+  <header class="dashboard-header">
+    <div class="user-info">
+      <h1 class="title">Espace Médecin</h1>
+      @if (currentUser) {
+        <p class="welcome-message">
+          Bienvenue, Dr. {{ currentUser.nom }} {{ currentUser.prenom }}
+          @if (currentUser.specialite) {
+            <span class="specialite">({{ currentUser.specialite }})</span>
+          }
+        </p>
+      }
+    </div>
+    <button (click)="logout()" class="logout-btn">Déconnexion</button>
+  </header>
+
+  <div class="cards-container">
+    @for (card of cards; track card.id) {
+      <div class="dashboard-card" (click)="navigateTo(card.route)">
+        <div class="card-icon">
+          <img [src]="card.icon" [alt]="card.title">
+        </div>
+        <div class="card-content">
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.description }}</p>
+          
+          <ul class="features">
+            @for (feature of card.features; track feature) {
+              <li>
+                <span class="feature-icon">✓</span>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    }
+  </div>
+  
+  <!-- Zone d'affichage des routes enfants (consultations, rendezvous) -->
+  <router-outlet></router-outlet>
+</div>

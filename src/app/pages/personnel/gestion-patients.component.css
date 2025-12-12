@@ -1,0 +1,9 @@
+.container { max-width:960px; margin:20px auto; padding:16px; font-family:Arial, sans-serif; }
+h2{ color:#0d47a1; text-align:center; margin-bottom:12px; }
+.toolbar input { width:100%; padding:10px; margin-bottom:12px; border-radius:8px; border:1px solid #e6f6ff; }
+.card { background:#f7fcff; padding:12px; border-radius:10px; box-shadow:0 6px 16px rgba(0,0,0,0.04); }
+.list th, .list td { padding:10px; border-bottom:1px solid #eef8ff; }
+button{ background:#1976d2; color:white; border:none; padding:6px 10px; border-radius:6px; }
+button.cancel{ background:#9e9e9e; }
+.modal { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.35); }
+.modal-card{ width:420px; background:white; padding:16px; border-radius:10px; }

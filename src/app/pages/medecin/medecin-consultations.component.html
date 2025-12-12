@@ -1,0 +1,140 @@
+<div class="consultations-container">
+  <div class="header">
+    <button routerLink="/medecin" class="back-btn">← Retour à l'accueil</button>
+    <div class="header-title">
+      <h1>Mes Consultations</h1>
+      <p class="consultations-count">{{ filteredConsultations.length }} consultation(s)</p>
+    </div>
+    <button (click)="toggleAddForm()" class="add-btn">
+      @if (showAddForm) {
+        Annuler
+      } @else {
+        + Nouvelle Consultation
+      }
+    </button>
+  </div>
+
+  <!-- Formulaire de création -->
+  @if (showAddForm) {
+    <div class="add-form">
+      <h3>Créer une nouvelle consultation</h3>
+      <form [formGroup]="consultationForm" (ngSubmit)="createConsultation()">
+        <div class="form-group">
+          <label for="patientName">Nom du patient *</label>
+          <input 
+            type="text" 
+            id="patientName"
+            formControlName="patientName" 
+            placeholder="Entrez le nom complet du patient"
+          >
+          @if (consultationForm.get('patientName')?.invalid && consultationForm.get('patientName')?.touched) {
+            <div class="error-message">
+              Le nom du patient est requis (minimum 2 caractères)
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="date">Date de la consultation *</label>
+          <input 
+            type="date" 
+            id="date"
+            formControlName="date"
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="notes">Notes médicales *</label>
+          <textarea 
+            id="notes"
+            formControlName="notes" 
+            rows="5" 
+            placeholder="Notes, médicaments prescrits, diagnostic, traitement recommandé..."
+          ></textarea>
+          @if (consultationForm.get('notes')?.invalid && consultationForm.get('notes')?.touched) {
+            <div class="error-message">
+              Les notes médicales sont requises (minimum 10 caractères)
+            </div>
+          }
+        </div>
+        
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            [disabled]="consultationForm.invalid" 
+            class="submit-btn"
+          >
+            Enregistrer la consultation
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- Barre de recherche -->
+  <div class="search-section">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="applySearch()"
+        placeholder="Rechercher par patient, date ou contenu..."
+        class="search-input"
+      >
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+
+  <!-- Liste des consultations -->
+  <div class="consultations-list">
+    @if (filteredConsultations.length === 0) {
+      <div class="empty-state">
+        <h3>Aucune consultation trouvée</h3>
+        <p>
+          @if (searchTerm) {
+            Aucune consultation ne correspond à votre recherche. Essayez avec d'autres termes.
+          } @else {
+            Vous n'avez pas encore de consultations. Créez votre première consultation.
+          }
+        </p>
+      </div>
+    }
+
+    @for (consultation of filteredConsultations; track consultation.id) {
+      <div class="consultation-card">
+        <div class="consultation-header">
+          <div class="patient-info">
+            <h4 class="patient-name">{{ consultation.patientName }}</h4>
+            <div class="consultation-meta">
+              <span class="consultation-date">
+                📅 {{ formatDate(consultation.date) }}
+              </span>
+            </div>
+          </div>
+          <div class="consultation-actions">
+            <button 
+              (click)="deleteConsultation(consultation.id)" 
+              class="delete-btn"
+            >
+              Supprimer
+            </button>
+          </div>
+        </div>
+        
+        <div class="consultation-content">
+          <h5>Notes médicales :</h5>
+          <p class="consultation-notes">
+            {{ consultation.notes || 'Aucune note médicale enregistrée.' }}
+          </p>
+        </div>
+        
+        <div class="consultation-footer">
+          <span class="consultation-id">ID: {{ consultation.id }}</span>
+          <span class="consultation-time">
+            Créée le {{ formatDate(consultation.date) }}
+          </span>
+        </div>
+      </div>
+    }
+  </div>
+</div>

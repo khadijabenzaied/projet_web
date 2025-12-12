@@ -1,0 +1,74 @@
+<div class="rendezvous-container">
+  <div class="header">
+    <button routerLink="/medecin" class="back-btn">← Retour à l'accueil</button>
+    <h1>Mes Rendez-vous</h1>
+    <div class="header-info">
+      <span class="upcoming-count">{{ filteredRendezVous.length }} RDV</span>
+    </div>
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="search-bar">
+    <div class="search-input">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="applySearch()"
+        placeholder="Rechercher par patient ou date..."
+      >
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+
+  <!-- Liste des rendez-vous -->
+  <div class="rendezvous-list">
+    @if (filteredRendezVous.length === 0) {
+      <div class="empty-state">
+        <h3>Aucun rendez-vous trouvé</h3>
+        <p>Vous n'avez pas de rendez-vous programmé pour le moment</p>
+      </div>
+    }
+
+    @for (rdv of filteredRendezVous; track rdv.id) {
+      <div class="rendezvous-card">
+        <div class="rdv-time">
+          <div class="time-badge">
+            <span class="time">{{ formatTime(rdv.date) }}</span>
+            <span class="date">{{ formatDate(rdv.date) }}</span>
+          </div>
+        </div>
+        
+        <div class="rdv-details">
+          <div class="rdv-header">
+            <h4 class="patient-name">👤 {{ rdv.patientName }}</h4>
+            <span class="status-badge" [class]="getStatusClass(rdv.status)">
+              {{ rdv.status === 'active' ? 'Confirmé' : 'Annulé' }}
+            </span>
+          </div>
+          
+          <div class="rdv-info">
+            <div class="info-item">
+              <span class="info-icon">📅</span>
+              <span class="info-text">{{ formatFullDate(rdv.date) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">👨‍⚕️</span>
+              <span class="info-text">Dr. Ali</span>
+            </div>
+          </div>
+          
+          <div class="rdv-actions">
+            @if (rdv.status !== 'annule') {
+              <button 
+                (click)="annulerRendezVous(rdv.id)" 
+                class="cancel-btn"
+              >
+                Annuler le RDV
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

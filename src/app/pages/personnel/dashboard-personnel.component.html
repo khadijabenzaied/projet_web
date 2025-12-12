@@ -1,0 +1,34 @@
+<div class="dashboard-container">
+
+  <h1 class="title">Espace Personnel</h1>
+  <p class="subtitle">Gérer les informations du centre médical</p>
+
+  <div class="cards">
+
+    <div class="card" (click)="goTo('medecins')">
+  <img src="/assets/img/doctor.png" class="icon">
+  <h3>Médecins</h3>
+  <p>Gérer les profils des médecins</p>
+</div>
+
+<div class="card" (click)="goTo('patients')">
+  <img src="/assets/img/patient.png" class="icon">
+  <h3>Patients</h3>
+  <p>Ajouter, modifier et consulter les patients</p>
+</div>
+<div class="card" (click)="goTo('consultations')">
+  <img src="/assets/img/consultation.png" class="icon">
+  <h3>Consultations</h3>
+  <p>Voir et rechercher les consultations</p>
+</div>
+
+<div class="card" (click)="goTo('rendezvous')">
+  <img src="/assets/img/calendar.png" class="icon">
+  <h3>Rendez-vous</h3>
+  <p>Planifier et consulter les RDV</p>
+</div>
+
+  </div>
+
+</div>
+<router-outlet></router-outlet>

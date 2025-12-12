@@ -1,0 +1,65 @@
+<div class="container">
+  <h2>Gestion des Patients</h2>
+
+  <!-- Barre de recherche et ajout -->
+  <div class="toolbar">
+    <input placeholder="Rechercher par nom ou email..." [(ngModel)]="search">
+    <button (click)="openAdd()">+ Ajouter Patient</button>
+  </div>
+
+  @if (filtered().length > 0) {
+    <div class="card">
+      <h3>Liste des patients</h3>
+      <table class="list">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Téléphone</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of filtered(); track p.id) {
+            <tr>
+              <td>{{ p.nom }}</td>
+              <td>{{ p.phone || '-' }}</td>
+              <td>{{ p.email || '-' }}</td>
+              <td>
+                <button (click)="edit(p)">Modifier</button>
+                <button (click)="deletePatient(p.id)">Supprimer</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (filtered().length === 0) {
+    <p>Aucun patient disponible.</p>
+  }
+
+  @if (editing) {
+    <div class="modal">
+      <div class="modal-card">
+        @if (editing.id === 0) {
+          <h3>Ajouter Patient</h3>
+        } @else {
+          <h3>Modifier Patient</h3>
+        }
+
+        <form [formGroup]="form">
+          <input placeholder="Nom" formControlName="nom">
+          <input placeholder="Téléphone" formControlName="phone">
+          <input placeholder="Email" formControlName="email">
+        </form>
+
+        <div class="modal-actions">
+          <button (click)="save()">Enregistrer</button>
+          <button class="cancel" (click)="close()">Annuler</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

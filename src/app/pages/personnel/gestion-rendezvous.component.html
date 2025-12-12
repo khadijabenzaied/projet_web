@@ -1,0 +1,58 @@
+<div class="container">
+  <h2>Gestion des Rendez-vous</h2>
+
+  <!-- Formulaire d'ajout -->
+  <form #rdvForm="ngForm" (ngSubmit)="addRdv(rdvForm)" class="form-card">
+    <h3>Ajouter un rendez-vous</h3>
+
+    <!-- Sélection médecin -->
+    <select (change)="onSelectMedecin($event)" required>
+      <option value="">-- Choisir un médecin --</option>
+      @for (m of medecins; track m.id) {
+        <option [value]="m.nom">{{ m.nom }} — {{ m.specialite }}</option>
+      }
+    </select>
+
+    <!-- Date & Patient -->
+    <input type="datetime-local" [(ngModel)]="date" name="date" required>
+    <input placeholder="Nom du patient" [(ngModel)]="patientName" name="patientName" required>
+
+    <button type="submit">Ajouter RDV</button>
+  </form>
+
+  <!-- Recherche -->
+  <div class="toolbar">
+    <input placeholder="Recherche (patient / médecin / date)" [(ngModel)]="search">
+  </div>
+
+  @if (filtered().length > 0) {
+    <table class="list">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Médecin</th>
+          <th>Date</th>
+          <th>Statut</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of filtered(); track r.id) {
+          <tr>
+            <td>{{ r.patientName }}</td>
+            <td>{{ r.medecinName }}</td>
+            <td>{{ r.date | date:'short' }}</td>
+            <td>{{ r.status }}</td>
+            <td>
+              <button (click)="annuler(r.id)" [disabled]="r.status === 'annule'">Annuler</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @if (filtered().length === 0) {
+    <p>Aucun rendez-vous trouvé.</p>
+  }
+</div>

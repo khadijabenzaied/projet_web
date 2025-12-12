@@ -1,1 +1,96 @@
 /* You can add global styles to this file, and also import other style files */
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BACKGROUND */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #DFF4FF;
+    color: #0D2B45;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 5px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    width: 70px;     /* EXACT same size as image */
+    height: auto;
+}
+
+/* NAV LINKS */
+.nav-right a {
+    margin-left: 40px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    color: #0D2B45;
+}
+
+.nav-right a:hover {
+    opacity: 0.7;
+}
+
+/* HERO SECTION */
+.hero {
+    text-align: center;
+    margin-top: 25px;   /* réduit la hauteur */
+}
+
+
+.hero h1 {
+    font-size: 60px;
+    font-weight: 900;
+}
+
+.hero h2 {
+    margin-top: 10px;
+    font-size: 30px;
+    font-weight: 300;
+}
+
+.description {
+    max-width: 700px;
+    margin: 25px auto;
+    color: #455B6B;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: -15px;
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    background: #1E89FF;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: #0F6FD6;
+}
+
+/* DOCTORS ILLUSTRATION */
+.doctors-img {
+    display: block;
+    margin-left: 250px;
+    width: 85%;
+    max-width: 1100px;
+    height: 290px;
+   margin-top: 10px;
+
+}
+

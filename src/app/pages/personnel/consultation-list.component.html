@@ -1,0 +1,54 @@
+<div class="consultation-page">
+  <h2>Liste des consultations</h2>
+
+  <!-- Barre de recherche -->
+  <div class="toolbar">
+    <input
+      type="text"
+      placeholder="Rechercher par patient, médecin ou date..."
+      [(ngModel)]="searchTerm"
+    />
+
+    <button (click)="applySearch()">Rechercher</button>
+  </div>
+
+  <!-- Messages -->
+  @if (loading) {
+    <p>Chargement...</p>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (!loading && filteredList.length === 0) {
+    <p>Aucune consultation trouvée.</p>
+  }
+
+  <!-- Tableau -->
+  @if (!loading && filteredList.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Patient</th>
+          <th>Médecin</th>
+          <th>Date</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (c of filteredList; track c.id) {
+          <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.patientName }}</td>
+            <td>{{ medecinName(c.medecinId) }}</td>
+            <td>{{ c.date | date:'short' }}</td>
+            <td>{{ c.notes || '—' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
